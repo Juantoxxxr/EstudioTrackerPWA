@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f2e8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Rumbo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Rumbo</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="currentDateLabel"></p>
+          <h1>Rumbo</h1>
+        </div>
+        <button class="icon-button" id="quickAddButton" type="button" aria-label="Agregar">+</button>
+      </header>
+
+      <main>
+        <section class="view active" id="todayView" aria-labelledby="todayTab">
+          <div class="section-heading">
+            <h2>Hoy</h2>
+            <span id="todayScore" class="score-pill">0%</span>
+          </div>
+          <div id="todayHabits" class="stack"></div>
+          <div class="section-heading compact">
+            <h2>Próximas Revisiones</h2>
+          </div>
+          <div id="upcomingReviews" class="stack"></div>
+        </section>
+
+        <section class="view" id="monthView" aria-labelledby="monthTab">
+          <div class="section-heading">
+            <h2>Mes</h2>
+            <input id="monthPicker" class="month-input" type="month" aria-label="Mes">
+          </div>
+          <div id="monthSummary" class="summary-grid"></div>
+          <div class="month-board-wrap">
+            <div id="monthBoard" class="month-board"></div>
+          </div>
+        </section>
+
+        <section class="view" id="goalsView" aria-labelledby="goalsTab">
+          <div class="section-heading">
+            <h2>Objetivos</h2>
+            <button class="text-button" id="addGoalButton" type="button">Nuevo</button>
+          </div>
+          <div id="goalsList" class="stack"></div>
+        </section>
+
+        <section class="view" id="reviewView" aria-labelledby="reviewTab">
+          <div class="section-heading">
+            <h2>Revisión</h2>
+            <button class="text-button" id="saveReviewButton" type="button">Guardar</button>
+          </div>
+          <form class="review-form" id="reviewForm">
+            <label>
+              Avances
+              <textarea id="reviewWins" rows="4" placeholder="Qué avanzó este mes"></textarea>
+            </label>
+            <label>
+              Bloqueos
+              <textarea id="reviewBlocks" rows="4" placeholder="Qué se trabó"></textarea>
+            </label>
+            <label>
+              Ajuste
+              <textarea id="reviewAdjustments" rows="4" placeholder="Qué cambio desde mañana"></textarea>
+            </label>
+          </form>
+          <div id="reviewHistory" class="stack"></div>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Secciones">
+        <button class="tab active" id="todayTab" type="button" data-view="todayView">Hoy</button>
+        <button class="tab" id="monthTab" type="button" data-view="monthView">Mes</button>
+        <button class="tab" id="goalsTab" type="button" data-view="goalsView">Objetivos</button>
+        <button class="tab" id="reviewTab" type="button" data-view="reviewView">Revisión</button>
+      </nav>
+    </div>
+
+    <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+    <aside class="sheet" id="editorSheet" aria-hidden="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="sheetTitle">Agregar</h2>
+        <button class="icon-button small" id="closeSheetButton" type="button" aria-label="Cerrar">x</button>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="Tipo de elemento">
+        <button class="segment active" id="habitModeButton" type="button" data-mode="habit">Hábito</button>
+        <button class="segment" id="goalModeButton" type="button" data-mode="goal">Objetivo</button>
+      </div>
+
+      <form class="editor-form active" id="habitForm">
+        <label>
+          Nombre
+          <input id="habitTitleInput" type="text" maxlength="40" placeholder="Estudiar 2 horas">
+        </label>
+        <label>
+          Meta mensual
+          <input id="habitTargetInput" type="number" min="1" max="31" value="20">
+        </label>
+        <label>
+          Color
+          <select id="habitColorInput">
+            <option value="#2f6f73">Verde</option>
+            <option value="#a23e48">Rojo</option>
+            <option value="#7d5a9b">Violeta</option>
+            <option value="#c27b2c">Ámbar</option>
+            <option value="#315f9f">Azul</option>
+          </select>
+        </label>
+        <button class="primary-button" type="submit">Crear Hábito</button>
+      </form>
+
+      <form class="editor-form" id="goalForm">
+        <label>
+          Nombre
+          <input id="goalTitleInput" type="text" maxlength="60" placeholder="Aprobar finales 2026">
+        </label>
+        <label>
+          Tipo
+          <select id="goalTypeInput">
+            <option value="Objetivo">Objetivo</option>
+            <option value="Proyecto">Proyecto</option>
+          </select>
+        </label>
+        <label>
+          Fecha objetivo
+          <input id="goalTargetInput" type="date">
+        </label>
+        <label>
+          Fecha de revisión
+          <input id="goalReviewInput" type="date">
+        </label>
+        <button class="primary-button" type="submit">Crear Objetivo</button>
+      </form>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
